@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Quiz Master - Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Twinkling Stars Background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 52px;
+            background: linear-gradient(90deg, #ff9d00, #ffd000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #aaa;
+            margin-bottom: 80px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 157, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px);
+            background: rgba(255, 157, 0, 0.15);
+            box-shadow: 0 30px 60px rgba(255, 157, 0, 0.3);
+            border-color: #ff9d00;
+        }
+
+        .feature-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card h3 {
+            font-size: 30px;
+            color: #ff9d00;
+            margin-bottom: 20px;
+        }
+
+        .feature-card p {
+            font-size: 18px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Special card for subjects - clickable to go to subjects page */
+        #subjects-card {
+            cursor: pointer;
+        }
+
+        .auth-buttons {
+            margin-top: 60px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 0 15px;
+            font-size: 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-btn {
+            background: linear-gradient(45deg, #00ffea, #00aaff);
+            color: #000;
+        }
+
+        .register-btn {
+            background: linear-gradient(45deg, #ff9d00, #ffaa00);
+            color: #000;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>IT Quiz Master</h1>
+            <p class="subtitle">Master Your IT Skills • One Quiz at a Time</p>
+        </header>
+
+        <div class="features-grid">
+            <!-- Subjects Card - Clickable -->
+            <div class="feature-card" id="subjects-card" onclick="window.location.href='subjects.html'">
+                <div class="feature-icon">🧠</div>
+                <h3>6+ IT Subjects</h3>
+                <p>HTML, CSS, JavaScript, DBMS, Computer Networks, Operating Systems – all in one place</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Bilingual Support</h3>
+                <p>Practice in English or தமிழ்</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Track Progress</h3>
+                <p>Best score, average, quizzes played – see your growth</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Timed Challenges</h3>
+                <p>Test your speed and accuracy under pressure</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Daily Quiz</h3>
+                <p>Fresh mixed questions every day</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Leaderboard & Badges</h3>
+                <p>Compete with others and earn achievements</p>
+            </div>
+        </div>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="btn login-btn">Login</a>
+            <a href="register.html" class="btn register-btn">Register</a>
+        </div>
+    </div>
+
+    <script>
+        // Generate twinkling stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

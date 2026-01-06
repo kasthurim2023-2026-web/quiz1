@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Quiz Master - Register</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Twinkling Stars */
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .register-card {
+            background: rgba(20, 20, 40, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            width: 500px;
+            max-width: 95%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(100, 200, 255, 0.3);
+            border: 1px solid rgba(100, 200, 255, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #00ffea, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00ffea;
+            box-shadow: 0 0 20px rgba(0, 255, 234, 0.4);
+        }
+
+        /* Password Strength */
+        #password-strength {
+            margin-top: 15px;
+            height: 10px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        #strength-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff88);
+            transition: all 0.4s;
+        }
+
+        #strength-text {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .requirements {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        .requirements li {
+            margin: 10px 0;
+            list-style: none;
+            transition: color 0.3s;
+        }
+
+        .requirements li.valid {
+            color: #00ff88;
+        }
+
+        /* Register Button */
+        #register-btn {
+            background: linear-gradient(45deg, #00ffea, #ff00ff);
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 255, 234, 0.4);
+            transition: all 0.4s;
+        }
+
+        #register-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 255, 234, 0.6);
+        }
+
+        #register-btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-link {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        .login-link a {
+            color: #00ffea;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="register-card">
+        <h2>Create Your Account</h2>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Choose a username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a strong password" required>
+            
+            <div id="password-strength">
+                <div id="strength-bar"></div>
+            </div>
+            <div id="strength-text">Enter a password</div>
+
+            <ul class="requirements">
+                <li id="length">At least 8 characters</li>
+                <li id="uppercase">One uppercase letter</li>
+                <li id="lowercase">One lowercase letter</li>
+                <li id="number">One number</li>
+                <li id="special">One special char (!@#$% etc.)</li>
+            </ul>
+        </div>
+
+        <button id="register-btn" disabled>Register Now</button>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        // Twinkling stars
+        const starsDiv = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            starsDiv.appendChild(star);
+        }
+
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strength-bar');
+        const strengthText = document.getElementById('strength-text');
+        const registerBtn = document.getElementById('register-btn');
+
+        const req = {
+            length: document.getElementById('length'),
+            uppercase: document.getElementById('uppercase'),
+            lowercase: document.getElementById('lowercase'),
+            number: document.getElementById('number'),
+            special: document.getElementById('special')
+        };
+
+        passwordInput.addEventListener('input', () => {
+            const pass = passwordInput.value;
+            let score = 0;
+
+            // Reset
+            Object.values(req).forEach(li => li.classList.remove('valid'));
+
+            if (pass.length >= 8) { score++; req.length.classList.add('valid'); }
+            if (/[A-Z]/.test(pass)) { score++; req.uppercase.classList.add('valid'); }
+            if (/[a-z]/.test(pass)) { score++; req.lowercase.classList.add('valid'); }
+            if (/[0-9]/.test(pass)) { score++; req.number.classList.add('valid'); }
+            if (/[^A-Za-z0-9]/.test(pass)) { score++; req.special.classList.add('valid'); }
+
+            document.getElementById('password-strength').style.display = pass ? 'block' : 'none';
+
+            if (score === 5) {
+                strengthText.textContent = "Strong password! 🚀";
+                strengthText.style.color = '#00ff88';
+                strengthBar.style.width = '100%';
+                strengthBar.style.background = '#00ff88';
+                registerBtn.disabled = false;
+            } else if (score >= 3) {
+                strengthText.textContent = "Good password";
+                strengthText.style.color = '#ffaa00';
+                strengthBar.style.width = '66%';
+                registerBtn.disabled = false;
+            } else if (score > 0) {
+                strengthText.textContent = "Weak password";
+                strengthText.style.color = '#ff4444';
+                strengthBar.style.width = '33%';
+                registerBtn.disabled = true;
+            } else {
+                strengthText.textContent = "Enter a password";
+                strengthBar.style.width = '0%';
+                registerBtn.disabled = true;
+            }
+        });
+
+        // Register button click - Success → Redirect to Dashboard
+        registerBtn.addEventListener('click', function() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!username || !email) {
+                alert("Please fill username and email!");
+                return;
+            }
+
+            // Save user data in localStorage
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('username', username);
+            localStorage.setItem('userEmail', email);
+
+            alert(`Welcome ${username}! 🎉\nRegistration successful!\nRedirecting to dashboard...`);
+
+            // Redirect to dashboard page
+            window.location.href = "dashboard.html";
+        });
+    </script>
+</body>
+</html>
